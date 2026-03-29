@@ -1,0 +1,34 @@
+[package]
+name = "audio2opus"
+version = "1.2.0"
+edition = "2024"
+authors = ["Philippe TEMESI <https://www.tems.be>"]
+description = "Convert audio files to Opus format (Ogg container) - Integrated Muxing"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+walkdir = "2.5"
+rayon = "1.10"
+indicatif = "0.17"
+anyhow = "1.0"
+thiserror = "1.0"
+symphonia = { version = "0.5", features = ["all"] }
+audiopus = "0.3.0-rc"
+# opus = "0.3"
+
+log = "0.4"
+env_logger = "0.11"
+crossbeam-channel = "0.5"
+chrono = "0.4"
+lazy_static = "1.4"
+byteorder = "1.0"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+split-debuginfo = "packed"
+strip = true
+incremental = true
